@@ -1,18 +1,10 @@
 # Spark Training – Answers
-
-**Environment:** Amazon EMR `emr-spark-8.0.0` (Spark 4.0.2, Python 3.9), region N. Virginia (us-east-1).
-
-**Input:** three Project Gutenberg books (`1399-0.txt`, `2600-0.txt`, `5000-0.txt`). gutenberg.org was unavailable, so the course copies of the files were uploaded to S3, copied to the master node and then to HDFS at `/user/hadoop/gutenberg`.
-
 ---
 
 ## Base run
 
 Code: [`base/spark-word-count.py`](base/spark-word-count.py)
 
-```bash
-spark-submit spark-word-count.py /user/hadoop/gutenberg/.
-```
 
 The job had two stages with 3 tasks each.
 
@@ -24,7 +16,7 @@ The job had two stages with 3 tasks each.
 
 **Q1. Code:** [`ex1/ex1-word-count.py`](ex1/ex1-word-count.py)
 
-I added `repartition(5)` before `reduceByKey`:
+I added `repartition(5)` before `reduceByKey`, the change in the code:
 
 ```python
 .map(lambda word: (word, 1)) \
@@ -44,9 +36,9 @@ I added `repartition(5)` before `reduceByKey`:
 
 **Q1. Code:** [`ex2/ex2-word-count.py`](ex2/ex2-word-count.py)
 
-- `cache()` is placed after `reduceByKey` and before the length filter, because both actions (`takeOrdered` and `count`) need the counts of all words.
+- `cache()` is placed after `reduceByKey` and before the length filter, because both actions (`takeOrdered` and `count`) need the counts of all words (before filtering).
 - The empty string produced by `split(" ")` is not counted as a word.
-- Words are split as in the original program, so differences in case or punctuation make different words.
+- Words are split as in the original program, so differences in case or punctuation make different words (for example: Prince and prince are count as distinct, words).
 
 **Q2. Output – 77,927 distinct words:**
 
