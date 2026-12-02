@@ -1,5 +1,6 @@
 # Spark Training – Answers
 ---
+**Input:** three Project Gutenberg books (`1399-0.txt`, `2600-0.txt`, `5000-0.txt`). gutenberg.org was unavailable, so the course copies of the files were uploaded to S3, copied to the master node and then to HDFS at `/user/hadoop/gutenberg`.
 
 ## Base run
 
