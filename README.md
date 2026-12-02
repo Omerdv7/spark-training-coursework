@@ -38,7 +38,7 @@ I added `repartition(5)` before `reduceByKey`, the change in the code:
 
 - `cache()` is placed after `reduceByKey` and before the length filter, because both actions (`takeOrdered` and `count`) need the counts of all words (before filtering).
 - The empty string produced by `split(" ")` is not counted as a word.
-- Words are split as in the original program, so differences in case or punctuation make different words (for example: Prince and prince are count as distinct, words).
+- Words are split as in the original program, so differences in case or punctuation make different words (for example, 'Prince' and 'prince' are counted as distinct words).
 
 **Q2. Output – 77,927 distinct words:**
 
